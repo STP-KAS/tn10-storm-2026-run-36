@@ -1,0 +1,16 @@
+> **Experimental. We are just trying this.** [Disclaimer](../DISCLAIMER.md) · Kaspa Testnet-10 only. tKAS has no value.
+
+# Lessons
+
+The prediction page is not edited. A wrong row is the lesson. The per-minute numbers are [counts/chain/TEMPLATE.md](../counts/chain/TEMPLATE.md). The lane log and the probe are two clocks.
+
+- BASE held. The three scored minutes, 15:57, 15:58 and 15:59, read mempool 0, template 0 and a fee estimate of 100 / 100 / 100. The desk mempool was already 0 at 15:51:24Z, before this run. We had marked this row the one most likely to be wrong if other traffic showed up. Other traffic did not show up in these samples.
+- The HOLD template guess did not hold. We guessed ready mass near 2.1 million, about 4 blocks, and template storage mass above 400,000 in most samples, the shape pre-run 23 reported at 8 ready. The probe's 17 samples in 16:00–16:05 have ready mass from 0 to 3.45 blocks. Template storage mass runs from 0 to 407,003. Sixteen of the seventeen are under 400,000. The median in each of those minutes is 266,683 to 269,709, one heavy transaction. The one sample at or above 400,000 is 407,003, three transactions, at 16:03:17Z. Three samples in those minutes read an empty mempool and an empty template.
+- The lane's own log, at the minute line, says pending 8 in every HOLD minute, submit-OK 240, 236, 233, 239, 235 and 238, rejects 0, and a node rate of 460. That pending count is the lane's in-flight count. The probe, every 20 s, often saw fewer than 8, and three times saw 0. We report both. We do not turn the gap into a story about the selector.
+- The priority fee estimate rose above 100 in the median of five HOLD minutes (117.57 to 184.33) and the 16:02 median is 100 / 100 / 100. "Rises above 100" is not every minute.
+- RETURN held, and it was faster than the guess. Pending is 0 on the 16:06 lane line, the first return minute, and the probe's 16:06–16:08 minutes are back to an empty mempool and a fee estimate of 100 / 100 / 100. The 16:06 template median is 687 mass, one small transaction, and the heavy count is 0.
+- The 15:59 and 16:05 lane rows stamp `ready_cap` on the first tick of the next minute, after the control file had changed. 15:59 has 0 submits. 16:05 has 238 submits and pending 8. The submit count is the minute.
+- The end line at 16:09:00Z is 1,421 submit-OK, 0 rejects, fees 1,744.87 tKAS, parked 53.29 tKAS. The fee cap was 3,000 and it did not trip. One transaction at 460 on 266,666 mass is about 1.227 tKAS. 1,421 of those is about 1,744 tKAS, which matches the fee total. The pile at the start was 157 coins and 3,637 tKAS, the coins at or above 10 tKAS. The lane took 87 of them.
+- This run had no covenant families, no mint line and no guest. The funding key was under the 18,000 line, as the lock says. We do not read any of this as a result about those lines, and we do not read the small template as a correction of pre-run 23. That run had our other transactions in the mempool. This one was quiet. One node, one run. The desk node was not restarted.
+- The target was the table and the lane at zero. Both happened. The full-template guess is the wrong row.
+- Retry count 0. The next attempt is a new repo. This one is not resumed.
